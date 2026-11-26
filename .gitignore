@@ -1,0 +1,14 @@
+# Decompiled & build artifacts
+apktool_out/
+build_out/
+jadx_player/
+java_src/build/
+verify_tmp/
+*.apk
+*.dex
+*.jar
+*.class
+*.orig
+__pycache__/
+*.pyc
+.DS_Store

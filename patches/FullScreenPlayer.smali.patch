@@ -1,0 +1,97 @@
+--- a/smali_classes7/com/lagradost/cloudstream3/ui/player/FullScreenPlayer.smali
++++ b/smali_classes7/com/lagradost/cloudstream3/ui/player/FullScreenPlayer.smali
+@@ -2251,6 +2251,17 @@
+ 
+     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+ 
++    invoke-static {p0}, Lcom/lagradost/cloudstream3/ui/player/SpeedMiniPanelHelper;->closeIfOpen(Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;)Z
++
++    move-result p1
++
++    if-eqz p1, :cond_speed_closed
++
++    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
++
++    return-object p0
++
++    :cond_speed_closed
+     .line 464
+     iget-boolean p1, p0, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->isShowingEpisodeOverlay:Z
+ 
+@@ -2858,6 +2869,8 @@
+     .line 503
+     :cond_0
+     :goto_0
++    invoke-static {p0, p1}, Lcom/lagradost/cloudstream3/ui/player/SpeedMiniPanelHelper;->onSpeedUpdated(Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;F)V
++
+     invoke-virtual {p0}, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->getPlayer()Lcom/lagradost/cloudstream3/ui/player/IPlayer;
+ 
+     move-result-object p0
+@@ -2867,6 +2880,14 @@
+     return-void
+ .end method
+ 
++.method public final setSpeedFromMiniPanel(F)V
++    .locals 0
++
++    invoke-direct {p0, p1}, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->setPlayBackSpeed(F)V
++
++    return-void
++.end method
++
+ .method private final setupKeyEventListener()V
+     .locals 2
+ 
+@@ -5665,6 +5686,8 @@
+ 
+     if-nez p1, :cond_0
+ 
++    invoke-static {p0}, Lcom/lagradost/cloudstream3/ui/player/SpeedMiniPanelHelper;->closeIfOpen(Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;)Z
++
+     .line 1625
+     invoke-virtual {p0}, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->getPlayer()Lcom/lagradost/cloudstream3/ui/player/IPlayer;
+ 
+@@ -6245,6 +6268,12 @@
+ .method private final updateUIVisibility()V
+     .locals 9
+ 
++    iget-boolean v0, p0, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->isShowing:Z
++
++    iget-boolean v1, p0, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->isLocked:Z
++
++    invoke-static {p0, v0, v1}, Lcom/lagradost/cloudstream3/ui/player/SpeedMiniPanelHelper;->syncVisibility(Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;ZZ)V
++
+     .line 1030
+     iget-boolean v0, p0, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->isLocked:Z
+ 
+@@ -6727,6 +6756,12 @@
+ .method protected final animateLayoutChanges()V
+     .locals 10
+ 
++    iget-boolean v0, p0, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->isShowing:Z
++
++    iget-boolean v1, p0, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->isLocked:Z
++
++    invoke-static {p0, v0, v1}, Lcom/lagradost/cloudstream3/ui/player/SpeedMiniPanelHelper;->syncVisibility(Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;ZZ)V
++
+     .line 301
+     iget-object v0, p0, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->playerBinding:Lcom/lagradost/cloudstream3/databinding/PlayerCustomLayoutBinding;
+ 
+@@ -8279,6 +8314,8 @@
+     :cond_13
+     :try_start_1
+     invoke-virtual {p0}, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->uiReset()V
++
++    invoke-static {p0}, Lcom/lagradost/cloudstream3/ui/player/SpeedMiniPanelHelper;->attach(Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;)V
+     :try_end_1
+     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
+ 
+@@ -8384,6 +8421,8 @@
+ .method public onDestroyView()V
+     .locals 1
+ 
++    invoke-static {p0}, Lcom/lagradost/cloudstream3/ui/player/SpeedMiniPanelHelper;->detach(Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;)V
++
+     .line 235
+     invoke-virtual {p0}, Lcom/lagradost/cloudstream3/ui/player/FullScreenPlayer;->getPlayerHostView()Lcom/lagradost/cloudstream3/ui/player/PlayerView;
+ 
